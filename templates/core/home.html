@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Home • Barbarossa Lives{% endblock %}
+{% block content %}
+<section class="relative">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-4xl md:text-5xl font-bold mb-2">Welcome to Barbarossa Lives</h1>
+    <p class="text-lg opacity-90">Code • Create • Endure</p>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 py-8 grid gap-10">
+  <div>
+    <h2 class="text-2xl mb-4">Latest Blog Posts</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {% for post in latest_posts %}
+        <article class="p-4 rounded-lg bg-white shadow">
+          <h3 class="text-xl font-semibold mb-2">
+            <a href="{% url 'blog_detail' slug=post.slug %}" class="hover:text-orange-500">{{ post.title }}</a>
+          </h3>
+          <p class="text-sm opacity-80">{{ post.excerpt|default:post.body|truncatechars:140 }}</p>
+        </article>
+      {% empty %}
+        <div class="p-4 rounded-lg bg-white shadow">No posts yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div>
+    <h2 class="text-2xl mb-4">Recent Project Updates</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      {% for up in latest_updates %}
+        <div class="p-4 rounded-lg bg-white shadow">
+          <div class="text-sm opacity-70 mb-1">{{ up.created_at|date:"M j, Y" }}</div>
+          <h3 class="text-lg font-semibold mb-1">
+            <a href="{% url 'project_detail' slug=up.project.slug %}" class="hover:text-orange-500">
+              {{ up.project.name }} • {{ up.title }}
+            </a>
+          </h3>
+          <p class="text-sm opacity-80">{{ up.content|truncatechars:140 }}</p>
+        </div>
+      {% empty %}
+        <div class="p-4 rounded-lg bg-white shadow">No updates yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

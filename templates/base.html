@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Barbarossa Lives{% endblock %}</title>
+
+  <!-- Google Fonts: fantasy-style header + readable body -->
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind output -->
+   <script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          accent: '#ff7a00'
+        }
+      }
+    }
+  }
+</script>
+
+  
+  <style>
+    :root{
+      --accent:#ff7a00;           /* orange (primary) */
+      --earth-1:#4b3f2f;          /* deep brown */
+      --earth-2:#8a7a5b;          /* khaki/earth */
+      --earth-3:#e9e2d0;          /* parchment */
+    }
+    h1,h2,h3 { font-family: 'UnifrakturMaguntia', system-ui, serif; }
+    body     { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  </style>
+  {% load static %}
+</head>
+<body class="min-h-screen flex flex-col bg-[var(--earth-3)] text-[var(--earth-1)]">
+  {% include 'partials/_header.html' %}
+
+  <main class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'partials/_footer.html' %}
+</body>
+</html>
